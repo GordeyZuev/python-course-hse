@@ -9,7 +9,7 @@ import numpy as np
 
 
 def solution_namespace(path):
-    notebook = json.loads(open(path, encoding='utf-8').read())
+    notebook = json.loads(Path(path).read_text(encoding='utf-8'))
     if not isinstance(notebook, dict) or not isinstance(notebook.get('cells'), list):
         raise ValueError('Invalid notebook')
     namespace = {'np': np}
@@ -23,8 +23,18 @@ def solution_namespace(path):
         if not re.search(r'(?m)^\s*(?:async\s+)?def\s+[A-Za-z_]\w*\s*\(',source):
             continue
         tree = ast.parse(source)
-        # Skip notebook experiments; preserve helper definitions and constants.
-        nodes = [node for node in tree.body if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef, ast.Import, ast.ImportFrom, ast.ClassDef, ast.Assign, ast.AnnAssign))]
+        # Notebook experiments can share a cell with helper definitions.
+        # Keep definitions and literal constants, but never execute experiments.
+        nodes = []
+        for node in tree.body:
+            if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef, ast.Import, ast.ImportFrom, ast.ClassDef)):
+                nodes.append(node)
+            elif isinstance(node, (ast.Assign, ast.AnnAssign)):
+                try:
+                    ast.literal_eval(node.value)
+                except (ValueError, TypeError, SyntaxError):
+                    continue
+                nodes.append(node)
         exec(compile(ast.Module(body=nodes, type_ignores=[]), path, 'exec'), namespace)
     return namespace
 
