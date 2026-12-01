@@ -19,39 +19,36 @@ def namespace_for(path, name):
     namespace = {'np': np, 'pd': pd, 're': re, 'display': lambda *args, **kwargs: None}
     errors = []
     stop = len(cells)
-    if name in VALUES:
-        # Execute through the last assignment of the requested answer.
-        for index, cell in enumerate(cells):
-            if cell.get('cell_type') != 'code':
+    checkpoints = []
+    for index, cell in enumerate(cells):
+        if cell.get('cell_type') != 'code':
+            continue
+        try:
+            tree = ast.parse(''.join(cell.get('source', [])))
+        except SyntaxError:
+            continue
+        for node in ast.walk(tree):
+            if not isinstance(node, ast.Call) or not isinstance(node.func, ast.Name):
                 continue
-            try:
-                tree = ast.parse(''.join(cell.get('source', [])))
-            except SyntaxError:
-                continue
-            if any(isinstance(node, ast.Name) and isinstance(node.ctx, ast.Store)
-                   and node.id == name for node in ast.walk(tree)):
-                stop = index + 1
+            args = node.args
+            function_check = (node.func.id == 'check_task' and args
+                              and isinstance(args[0], ast.Name) and args[0].id == name)
+            value_check = (node.func.id == 'check' and args
+                           and isinstance(args[0], ast.Constant) and args[0].value == name)
+            joins_check = node.func.id == 'check_joins' and name == 'join_sizes'
+            if function_check or value_check or joins_check:
+                checkpoints.append(index + 1)
+    if checkpoints:
+        stop = max(checkpoints)
+    # Replay Python exactly as the student does, including computed globals,
+    # imports and helper definitions. An unfinished earlier cell must not
+    # prevent checking an independent later task. Saved outputs are ignored.
     for index, cell in enumerate(cells[:stop]):
         if cell.get('cell_type') != 'code':
             continue
         source = ''.join(cell.get('source', []))
         try:
-            tree = ast.parse(source)
-            if name not in VALUES:
-                # Functions are tested independently of unfinished calculations.
-                nodes = []
-                for node in tree.body:
-                    if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef,
-                                         ast.Import, ast.ImportFrom)):
-                        nodes.append(node)
-                    elif isinstance(node, (ast.Assign, ast.AnnAssign)):
-                        try:
-                            ast.literal_eval(node.value)
-                        except (ValueError, TypeError, SyntaxError):
-                            continue
-                        nodes.append(node)
-                tree = ast.Module(body=nodes, type_ignores=[])
-            exec(compile(tree, f'{path}:cell-{index+1}', 'exec'), namespace)
+            exec(compile(source, f'{path}:cell-{index+1}', 'exec'), namespace)
         except Exception as error:
             errors.append(f'Ячейка {index+1}: {type(error).__name__}: {error}')
     return namespace, errors
