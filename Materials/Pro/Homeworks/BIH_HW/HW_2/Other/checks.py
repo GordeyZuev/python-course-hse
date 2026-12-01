@@ -74,7 +74,7 @@ def _compare_frame(actual, expected, fields=(), hint='', **options):
     raise AssertionError(f'Значения совпали. Проверьте типы и метки индекса таблицы. {hint}'.rstrip())
 
 
-def same_table(actual, expected, keys=(), ordered=False, *, identity=(), hint=''):
+def same_table(actual, expected, keys=(), ordered=False, *, identity=(), hint='', atol=1e-6):
     if not isinstance(actual, pd.DataFrame):
         raise AssertionError("Ожидалась таблица DataFrame")
     missing = expected.columns.difference(actual.columns, sort=False)
@@ -111,7 +111,7 @@ def same_table(actual, expected, keys=(), ordered=False, *, identity=(), hint=''
             actual = actual.assign(**{col: actual[col].astype('Float64')})
             expected = expected.assign(**{col: expected[col].astype('Float64')})
     _compare_frame(actual, expected, keys or identity, hint, check_dtype=False, check_names=False,
-                   check_exact=False, atol=1e-6, rtol=1e-9)
+                   check_exact=False, atol=atol, rtol=1e-9)
 
 
 def _shared_devices(fn):
@@ -346,6 +346,27 @@ def _race_table(fn):
     ]), ['band', 'day'])
     same_table(fn(data, days.loc[days.day.eq(tomorrow)]),
                table('band day path_m net_m', [('A', tomorrow, 0., 0.)]))
+
+
+    # Дробные метры: округление внутри решения меняет путь и удаление.
+    # Допуск совпадает с проверкой протокола на учебном архиве.
+    fractional = table('band day utc x y', [
+        ('A', day, 0, 0., 0.), ('A', day, 60, 2074.7875, 0.),
+        ('A', day, 120, 4149.575, 0.),
+        ('B', day, 0, 10., 20.), ('B', day, 60, 11.25, 22.5),
+        ('B', day, 120, 9.5, 23.75),
+    ])
+    fractional.utc = day.tz_localize('UTC') + pd.to_timedelta(fractional.utc, unit='min')
+    fractional['step_m'] = [np.nan, 2074.7875, 2074.7875,
+                            np.nan, np.hypot(1.25, 2.5), np.hypot(1.75, 1.25)]
+    admissions = table('band day n eligible', [('A', day, 3, True), ('B', day, 3, True)])
+    expected = table('band day path_m net_m', [
+        ('A', day, 4149.575, 4149.575),
+        ('B', day, np.hypot(1.25, 2.5) + np.hypot(1.75, 1.25), np.hypot(.5, 3.75)),
+    ])
+    same_table(fn(fractional.iloc[[5, 1, 3, 0, 4, 2]], admissions), expected,
+               ['band', 'day'], atol=.015,
+               hint='Сохраните дробные метры. Округляйте только при отображении таблицы.')
 
 
 def _ceiling_table(fn):
