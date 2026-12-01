@@ -73,12 +73,12 @@ def execute(hw, source, trusted, image):
             name = 'hse-' + os.urandom(8).hex()
             command = ['docker', 'run', '--name', name, '--network=none', '--read-only',
                        '--cap-drop=ALL', '--security-opt=no-new-privileges', '--pids-limit=64',
-                       '--memory=256m', '--cpus=1', '--user=65534:65534',
+                       '--memory=' + ('512m' if hw.get('submission') else '256m'), '--cpus=1', '--user=65534:65534',
                        '--tmpfs=/tmp:rw,nosuid,size=64m', '-v', f'{work}/hw:/input:ro',
                        '-w', '/tmp', image, 'python', '-I', '/checker.py',
                        *(['--notebook',hw['submission'],task['function']] if hw.get('submission') else [task['id']])]
             try:
-                code, output = bounded_run(command, timeout=20)
+                code, output = bounded_run(command, timeout=60 if hw.get('submission') else 20)
                 if code != -1:
                     try:
                         inspected = subprocess.run(['docker','inspect','--format','{{json .State}}',name],

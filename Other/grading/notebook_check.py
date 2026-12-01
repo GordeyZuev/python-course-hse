@@ -42,7 +42,11 @@ def solution_namespace(path):
 def main():
     filename, function = sys.argv[1:]
     sys.path.insert(0, str(Path(filename).resolve().parent))
-    from Other.grading_checks import check_task
+    from Other import grading_checks
+    if hasattr(grading_checks, "check_notebook"):
+        grading_checks.check_notebook(filename, function)
+        return
+    check_task = grading_checks.check_task
     namespace = solution_namespace(filename)
     result=check_task(function, namespace.get(function), verbose=False)
     if not result['passed']:

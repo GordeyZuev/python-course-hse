@@ -55,7 +55,7 @@ def report(hw):
             try:
                 completed=subprocess.run([sys.executable,str(Path(__file__).resolve().parents[1]/'grading/notebook_check.py'),
                                           str(notebook),task['function']],cwd=notebook.parent,
-                                         stdout=subprocess.DEVNULL,stderr=subprocess.PIPE,text=True,timeout=TEST_TIMEOUT_SECONDS)
+                                         stdout=subprocess.DEVNULL,stderr=subprocess.PIPE,text=True,timeout=60)
                 passed=completed.returncode==0
                 if not passed and completed.stderr:
                     print('  '+completed.stderr.strip().splitlines()[-1])
@@ -63,7 +63,8 @@ def report(hw):
             got=task['points'] if passed else 0
             earned_auto+=got
             print(f'{task["label"]}: {fmt(got)} / {fmt(task["points"])}')
-        print(f'Автоматический результат: {fmt(earned_auto)} / 5\n')
+        auto_max=sum(t['points'] for t in hw['tasks'] if t['mode']=='auto')
+        print(f'Автоматический результат: {fmt(earned_auto)} / {fmt(auto_max)}\n')
         return
     folder=os.path.relpath(Path(__file__).resolve().parents[2] / hw['path'],ROOT)
     tasks=[(t['label'],t['id'],t['points'],t['bonus']) for t in hw['tasks']]

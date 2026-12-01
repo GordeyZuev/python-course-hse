@@ -1,0 +1,254 @@
+{
+  "id": "pro-big-hw2",
+  "enabled": true,
+  "title": "Big HW P2. Утиный марафон",
+  "deadline": "2026-12-14T23:59:00+03:00",
+  "attempts": 4,
+  "submission": "HW_2.ipynb",
+  "dependencies": [
+    "numpy==2.5.5",
+    "pandas==3.1.1"
+  ],
+  "tasks": [
+    {
+      "id": "01",
+      "label": "№1. Открыть таблицу",
+      "points": 0.1,
+      "bonus": false,
+      "function": "first_position",
+      "mode": "auto"
+    },
+    {
+      "id": "02a",
+      "label": "№2. Какого вида уток больше всего? (species_counts)",
+      "points": 0.1,
+      "bonus": false,
+      "function": "species_counts",
+      "mode": "auto"
+    },
+    {
+      "id": "02b",
+      "label": "№2. Какого вида уток больше всего? (bird_counts)",
+      "points": 0.2,
+      "bonus": false,
+      "function": "bird_counts",
+      "mode": "auto"
+    },
+    {
+      "id": "03",
+      "label": "№3. Найти приборы, которые встречаются у разных птиц",
+      "points": 0.3,
+      "bonus": false,
+      "function": "shared_devices",
+      "mode": "auto"
+    },
+    {
+      "id": "04a",
+      "label": "№4. Прочитать обозначение птицы (parse_band)",
+      "points": 0.3,
+      "bonus": false,
+      "function": "parse_band",
+      "mode": "auto"
+    },
+    {
+      "id": "04b",
+      "label": "№4. Прочитать обозначение птицы (species_codes)",
+      "points": 0.2,
+      "bonus": false,
+      "function": "species_codes",
+      "mode": "auto"
+    },
+    {
+      "id": "05",
+      "label": "№5. Найти записи с двумя датами",
+      "points": 0.3,
+      "bonus": false,
+      "function": "evening_index",
+      "mode": "auto"
+    },
+    {
+      "id": "06",
+      "label": "№6. Собрать часы",
+      "points": 0.4,
+      "bonus": false,
+      "function": "add_clock",
+      "mode": "auto"
+    },
+    {
+      "id": "07",
+      "label": "№7. Всегда ли в Арканзасе на шесть часов меньше, чем по UTC?",
+      "points": 0.4,
+      "bonus": false,
+      "function": "clock_mismatches",
+      "mode": "auto"
+    },
+    {
+      "id": "08",
+      "label": "№8. Измерить паузы в записи",
+      "points": 0.5,
+      "bonus": false,
+      "function": "intervals",
+      "mode": "auto"
+    },
+    {
+      "id": "09",
+      "label": "№9. Посчитать шаги",
+      "points": 0.3,
+      "bonus": false,
+      "function": "add_steps",
+      "mode": "auto"
+    },
+    {
+      "id": "10",
+      "label": "№10. Отобрать полные сутки",
+      "points": 0.6,
+      "bonus": false,
+      "function": "coverage",
+      "mode": "auto"
+    },
+    {
+      "id": "11",
+      "label": "№11. Собрать суточный протокол",
+      "points": 0.7,
+      "bonus": false,
+      "function": "race_table",
+      "mode": "auto"
+    },
+    {
+      "id": "12",
+      "label": "№12. В какие часы шаги длиннее?",
+      "points": 0.4,
+      "bonus": false,
+      "function": "hourly_steps",
+      "mode": "auto"
+    },
+    {
+      "id": "13a",
+      "label": "№13. Прочитать сводку облачности (sky_pattern)",
+      "points": 0.2,
+      "bonus": false,
+      "function": "sky_pattern",
+      "mode": "auto"
+    },
+    {
+      "id": "13b",
+      "label": "№13. Прочитать сводку облачности (count_layers)",
+      "points": 0.2,
+      "bonus": false,
+      "function": "count_layers",
+      "mode": "auto"
+    },
+    {
+      "id": "13c",
+      "label": "№13. Прочитать сводку облачности (ceiling_heights)",
+      "points": 0.4,
+      "bonus": false,
+      "function": "ceiling_heights",
+      "mode": "auto"
+    },
+    {
+      "id": "14a",
+      "label": "№14. Присоединить погоду (join_sizes)",
+      "points": 0.1,
+      "bonus": false,
+      "function": "join_sizes",
+      "mode": "auto"
+    },
+    {
+      "id": "14b",
+      "label": "№14. Присоединить погоду (attach_weather)",
+      "points": 0.3,
+      "bonus": false,
+      "function": "attach_weather",
+      "mode": "auto"
+    },
+    {
+      "id": "15",
+      "label": "№15. Сколько сообщений о снеге?",
+      "points": 0.3,
+      "bonus": false,
+      "function": "snow_counts",
+      "mode": "auto"
+    },
+    {
+      "id": "16a",
+      "label": "№16. Связаны ли шаги с облачностью? (ceiling_table)",
+      "points": 0.4,
+      "bonus": false,
+      "function": "ceiling_table",
+      "mode": "auto"
+    },
+    {
+      "id": "16b",
+      "label": "№16: Вывод об облачности",
+      "points": 0.2,
+      "bonus": false,
+      "function": null,
+      "mode": "manual"
+    },
+    {
+      "id": "17a",
+      "label": "№17. В скольких днях судьи выбрали разных победителей? (compare_days)",
+      "points": 0.6,
+      "bonus": false,
+      "function": "compare_days",
+      "mode": "auto"
+    },
+    {
+      "id": "17b",
+      "label": "№17. В скольких днях судьи выбрали разных победителей? (stricter)",
+      "points": 0.1,
+      "bonus": false,
+      "function": "stricter",
+      "mode": "auto"
+    },
+    {
+      "id": "18a",
+      "label": "№18. Кто выиграл по пути и занял самое низкое место по удалению? (unfair_days)",
+      "points": 0.3,
+      "bonus": false,
+      "function": "unfair_days",
+      "mode": "auto"
+    },
+    {
+      "id": "18b",
+      "label": "№18b: Разбор и объяснение",
+      "points": 0.6,
+      "bonus": false,
+      "function": null,
+      "mode": "manual"
+    },
+    {
+      "id": "19",
+      "label": "№19. Проредить все треки",
+      "points": 0.5,
+      "bonus": false,
+      "function": "thin_tracks",
+      "mode": "auto"
+    },
+    {
+      "id": "20a",
+      "label": "№20. Разыграть кубок при редких замерах (cup_at_step)",
+      "points": 0.6,
+      "bonus": false,
+      "function": "cup_at_step",
+      "mode": "auto"
+    },
+    {
+      "id": "20b",
+      "label": "№20b: Разбор и объяснение",
+      "points": 0.4,
+      "bonus": false,
+      "function": null,
+      "mode": "manual"
+    },
+    {
+      "id": "bonus",
+      "label": "№bonus: Отзыв",
+      "points": 0.1,
+      "bonus": true,
+      "function": null,
+      "mode": "manual"
+    }
+  ]
+}
