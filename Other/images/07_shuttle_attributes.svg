@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="285" viewBox="0 0 920 285" role="img" aria-labelledby="title desc">
+  <title id="title">Как два рейса находят конечную остановку</title>
+  <desc id="desc">У обоих экземпляров один класс Shuttle. Словарь morning пуст, поэтому конечная Кампус читается в классе. Словарь evening содержит собственную конечную Библиотека.</desc>
+  <defs>
+    <marker id="tip" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+      <path d="M0 0 L10 5 L0 10" fill="none" stroke="#48657d" stroke-width="1.7"/>
+    </marker>
+  </defs>
+  <rect width="920" height="285" rx="12" fill="#f8f9fc"/>
+  <g stroke="#b7c9db" stroke-width="1.4">
+    <rect x="287" y="14" width="346" height="76" rx="10" fill="#e5effe"/>
+    <rect x="38" y="171" width="390" height="98" rx="10" fill="#fff"/>
+    <rect x="492" y="171" width="390" height="98" rx="10" fill="#fff"/>
+  </g>
+  <g fill="none" stroke="#48657d" stroke-width="2" marker-end="url(#tip)">
+    <path d="M233 170 L347 94"/>
+    <path d="M687 170 L573 94"/>
+  </g>
+  <g font-family="Inter, Arial, sans-serif" text-anchor="middle" fill="#233e54">
+    <text x="460" y="43" font-size="21" font-weight="600">Класс Shuttle</text>
+    <text x="460" y="73" font-size="18" font-family="Menlo, monospace">destination = "Кампус"</text>
+    <text x="460" y="139" font-size="17">общий тип</text>
+    <text x="233" y="202" font-size="21" font-weight="600">Экземпляр morning</text>
+    <text x="687" y="202" font-size="21" font-weight="600">Экземпляр evening</text>
+    <text x="233" y="233" font-size="18" font-family="Menlo, monospace">{}</text>
+    <text x="687" y="233" font-size="17" font-family="Menlo, monospace">{"destination": "Библиотека"}</text>
+    <text x="233" y="256" font-size="15">Своей записи нет</text>
+    <text x="687" y="256" font-size="15">Есть собственная конечная</text>
+  </g>
+</svg>

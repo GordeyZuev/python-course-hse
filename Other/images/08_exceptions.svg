@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="322" viewBox="0 0 720 322" role="img" aria-labelledby="title desc">
+  <title id="title">Фрагмент иерархии исключений Python</title>
+  <desc id="desc">KeyboardInterrupt, SystemExit и Exception наследуются от BaseException. У Exception показаны потомки ValueError и LookupError. У LookupError показаны IndexError и KeyError.</desc>
+  <defs>
+    <marker id="tip" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M1 1 L8 5 L1 9" fill="none" stroke="#48657d" stroke-width="1.8" />
+    </marker>
+  </defs>
+  <rect width="720" height="322" rx="12" fill="#f8f9fc" />
+  <line x1="168.7" y1="97.0" x2="273.5" y2="57.1" stroke="#48657d" stroke-width="2" marker-end="url(#tip)" />
+  <line x1="319.9" y1="97.0" x2="328.4" y2="58.9" stroke="#48657d" stroke-width="2" marker-end="url(#tip)" />
+  <line x1="494.1" y1="97.0" x2="392.7" y2="57.1" stroke="#48657d" stroke-width="2" marker-end="url(#tip)" />
+  <line x1="450.0" y1="180.0" x2="511.4" y2="142.6" stroke="#48657d" stroke-width="2" marker-end="url(#tip)" />
+  <line x1="582.3" y1="180.0" x2="563.1" y2="143.7" stroke="#48657d" stroke-width="2" marker-end="url(#tip)" />
+  <line x1="523.6" y1="265.0" x2="567.2" y2="226.0" stroke="#48657d" stroke-width="2" marker-end="url(#tip)" />
+  <line x1="633.3" y1="265.0" x2="609.3" y2="226.5" stroke="#48657d" stroke-width="2" marker-end="url(#tip)" />
+  <rect x="247.5" y="12" width="173" height="44" rx="8" fill="#e5effe" stroke="#a8c0d4" stroke-width="1.5" />
+  <text x="334" y="40" fill="#233e54" text-anchor="middle" font-size="18" font-family="Menlo, Consolas, monospace">BaseException</text>
+  <rect x="10.0" y="97" width="202" height="44" rx="8" fill="white" stroke="#a8c0d4" stroke-width="1.5" />
+  <text x="111" y="125" fill="#233e54" text-anchor="middle" font-size="18" font-family="Menlo, Consolas, monospace">KeyboardInterrupt</text>
+  <rect x="241.5" y="97" width="147" height="44" rx="8" fill="white" stroke="#a8c0d4" stroke-width="1.5" />
+  <text x="315" y="125" fill="#233e54" text-anchor="middle" font-size="18" font-family="Menlo, Consolas, monospace">SystemExit</text>
+  <rect x="476.0" y="97" width="148" height="44" rx="8" fill="white" stroke="#a8c0d4" stroke-width="1.5" />
+  <text x="550" y="125" fill="#233e54" text-anchor="middle" font-size="18" font-family="Menlo, Consolas, monospace">Exception</text>
+  <rect x="347.0" y="180" width="134" height="44" rx="8" fill="white" stroke="#a8c0d4" stroke-width="1.5" />
+  <text x="414" y="208" fill="#233e54" text-anchor="middle" font-size="18" font-family="Menlo, Consolas, monospace">ValueError</text>
+  <rect x="521.0" y="180" width="146" height="44" rx="8" fill="white" stroke="#a8c0d4" stroke-width="1.5" />
+  <text x="594" y="208" fill="#233e54" text-anchor="middle" font-size="18" font-family="Menlo, Consolas, monospace">LookupError</text>
+  <rect x="433.5" y="265" width="131" height="44" rx="8" fill="white" stroke="#a8c0d4" stroke-width="1.5" />
+  <text x="499" y="293" fill="#233e54" text-anchor="middle" font-size="18" font-family="Menlo, Consolas, monospace">IndexError</text>
+  <rect x="586.5" y="265" width="121" height="44" rx="8" fill="white" stroke="#a8c0d4" stroke-width="1.5" />
+  <text x="647" y="293" fill="#233e54" text-anchor="middle" font-size="18" font-family="Menlo, Consolas, monospace">KeyError</text>
+</svg>
