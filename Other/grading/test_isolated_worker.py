@@ -9,6 +9,11 @@ import worker
 
 
 class IsolatedWorkerTest(unittest.TestCase):
+    def test_relative_checkout_is_a_bind_mount_not_a_named_volume(self):
+        mount = Path('trusted/Materials/HW')
+        command = worker.container_command('test', mount, '512m')
+        self.assertEqual(command[command.index('-v') + 1], f'{mount.resolve()}:/input:ro')
+
     def test_only_judge_verdict_earns_points_and_mounts_are_separate(self):
         hw = {'path': 'hw', 'submission': 'work.ipynb', 'isolated_answers': True,
               'tasks': [{'id': '01', 'function': 'example', 'points': 0.4}]}

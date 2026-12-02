@@ -45,6 +45,7 @@ def bounded_run(command, timeout, max_bytes=4096):
 
 
 def container_command(name, mount, memory):
+    mount = Path(mount).resolve()
     return ['docker', 'run', '--name', name, '--network=none', '--read-only',
             '--cap-drop=ALL', '--security-opt=no-new-privileges', '--pids-limit=64',
             '--memory=' + memory, '--cpus=1', '--user=65534:65534',
