@@ -24,7 +24,7 @@ def load_assignments(root):
             raise ValueError(f'{config}: enabled must be true or false')
         if not value['enabled']:
             continue
-        unknown = value.keys() - {'id', 'enabled', 'title', 'deadline', 'attempts', 'tasks', 'dependencies', 'submission'}
+        unknown = value.keys() - {'id', 'enabled', 'title', 'deadline', 'attempts', 'tasks', 'dependencies', 'submission', 'isolated_answers'}
         if unknown:
             raise ValueError(f'{config}: unknown settings: {sorted(unknown)}')
         key = value.get('id')
@@ -44,6 +44,8 @@ def load_assignments(root):
         if not isinstance(tasks, list) or not tasks:
             raise ValueError(f'{key}: at least one task is required')
         notebook = value.get('submission')
+        if 'isolated_answers' in value and (not notebook or type(value['isolated_answers']) is not bool):
+            raise ValueError(f'{key}: isolated_answers requires a notebook and a boolean value')
         if notebook is not None:
             if not component(notebook) or not notebook.endswith('.ipynb') or not (config.parent / notebook).is_file():
                 raise ValueError(f'{key}: submission must name an existing notebook')

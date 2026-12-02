@@ -44,6 +44,82 @@ def bounded_run(command, timeout, max_bytes=4096):
                     process.kill()
 
 
+def container_command(name, mount, memory):
+    return ['docker', 'run', '--name', name, '--network=none', '--read-only',
+            '--cap-drop=ALL', '--security-opt=no-new-privileges', '--pids-limit=64',
+            '--memory=' + memory, '--cpus=1', '--user=65534:65534',
+            '--tmpfs=/tmp:rw,nosuid,size=64m', '-v', f'{mount}:/input:ro']
+
+
+def inspect_state(name):
+    try:
+        inspected = subprocess.run(['docker', 'inspect', '--format', '{{json .State}}', name],
+                                   check=True, capture_output=True, text=True, timeout=10)
+        state = json.loads(inspected.stdout)
+    except (subprocess.SubprocessError, ValueError) as error:
+        raise RuntimeError('Cannot establish container execution status') from error
+    if state.get('Status') != 'exited' or state.get('Error'):
+        raise RuntimeError('Container infrastructure failed')
+    return state
+
+
+def remove_container(name):
+    subprocess.run(['docker', 'rm', '-f', name], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+
+
+def run_pair(answer_command, judge_command, timeout, *, cwd=None):
+    """Connect only the data streams. The host observes each exit status directly."""
+    deadline = time.monotonic() + timeout
+    with subprocess.Popen(answer_command, stdin=subprocess.PIPE, stdout=subprocess.PIPE,
+                          stderr=subprocess.DEVNULL, cwd=cwd) as answer:
+        try:
+            with subprocess.Popen(judge_command, stdin=answer.stdout, stdout=answer.stdin,
+                                  stderr=subprocess.DEVNULL, cwd=cwd) as judge:
+                answer.stdin.close()
+                answer.stdout.close()
+                try:
+                    judged = judge.wait(timeout=max(0, deadline - time.monotonic()))
+                    answered = answer.wait(timeout=max(0, deadline - time.monotonic()))
+                    return answered, judged
+                finally:
+                    if judge.poll() is None:
+                        judge.kill()
+        finally:
+            if answer.poll() is None:
+                answer.kill()
+
+
+def isolated_status(work, reference, image, notebook, function):
+    answer, judge = ('hse-' + os.urandom(8).hex() for _ in range(2))
+    entry = ['-i', '--log-driver=none', '-w', '/input', image, 'python', '-I', '/answer_check.py']
+    deadline = time.monotonic() + 60
+    try:
+        answered, judged = run_pair(
+            container_command(answer, work, '512m') + entry + ['answer', function, notebook],
+            container_command(judge, reference, '512m') + entry + ['judge', function],
+            timeout=max(0, deadline - time.monotonic()),
+        )
+        # Attached Docker clients can exit before the daemon records container exit.
+        # Wait for both containers within the original task deadline.
+        subprocess.run(['docker', 'wait', answer, judge], check=True,
+                       stdout=subprocess.DEVNULL, stderr=subprocess.PIPE,
+                       timeout=max(0, deadline - time.monotonic()))
+        # A Docker CLI failure must not become a student's zero or a pass.
+        answer_state, judge_state = inspect_state(answer), inspect_state(judge)
+        if (answer_state['ExitCode'], judge_state['ExitCode']) != (answered, judged):
+            raise RuntimeError('Container exit status mismatch')
+        if judge_state.get('OOMKilled'):
+            return 'failed'
+        if judged not in (0, 1):
+            raise RuntimeError('Trusted answer checker failed to run')
+        return 'passed' if judged == 0 and answered == 0 else 'failed'
+    except subprocess.TimeoutExpired:
+        return 'timeout'
+    finally:
+        remove_container(answer)
+        remove_container(judge)
+
+
 def execute(hw, source, trusted, image):
     results = []
     for task in hw['tasks']:
@@ -70,34 +146,36 @@ def execute(hw, source, trusted, image):
                         shutil.copyfile(candidate, target)
                     else:
                         target.write_text('raise NotImplementedError("No solution submitted")\n')
-            name = 'hse-' + os.urandom(8).hex()
-            command = ['docker', 'run', '--name', name, '--network=none', '--read-only',
-                       '--cap-drop=ALL', '--security-opt=no-new-privileges', '--pids-limit=64',
-                       '--memory=' + ('512m' if hw.get('submission') else '256m'), '--cpus=1', '--user=65534:65534',
-                       '--tmpfs=/tmp:rw,nosuid,size=64m', '-v', f'{work}/hw:/input:ro',
-                       '-w', '/tmp', image, 'python', '-I', '/checker.py',
-                       *(['--notebook',hw['submission'],task['function']] if hw.get('submission') else [task['id']])]
-            try:
-                code, output = bounded_run(command, timeout=60 if hw.get('submission') else 20)
-                if code != -1:
-                    try:
-                        inspected = subprocess.run(['docker','inspect','--format','{{json .State}}',name],
-                                                   check=True,capture_output=True,text=True,timeout=10)
-                        state = json.loads(inspected.stdout)
-                    except (subprocess.SubprocessError,ValueError) as error:
-                        raise RuntimeError('Cannot establish container execution status') from error
-                    if state.get('Status') != 'exited' or state.get('Error'):
-                        raise RuntimeError('Container infrastructure failed')
-                if output == b'course-infrastructure-error\n':
-                    raise RuntimeError('Test environment could not be prepared')
-                passed = code == 0 and output == COMPLETED
-                status = 'passed' if passed else 'failed'
-            except subprocess.TimeoutExpired:
-                passed, status = False, 'timeout'
-            finally:
-                subprocess.run(['docker','rm','-f',name], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+            if hw.get('isolated_answers'):
+                status = isolated_status(work / 'hw', reference, image, hw['submission'], task['function'])
+            else:
+                name = 'hse-' + os.urandom(8).hex()
+                notebook = hw.get('submission')
+                args = ['--notebook', notebook, task['function']] if notebook else [task['id']]
+                command = container_command(name, work / 'hw', '512m' if notebook else '256m')
+                command += ['-w', '/tmp', image, 'python', '-I', '/checker.py', *args]
+                try:
+                    code, output = bounded_run(command, timeout=60 if notebook else 20)
+                    if code != -1:
+                        inspect_state(name)
+                    if output == b'course-infrastructure-error\n':
+                        raise RuntimeError('Test environment could not be prepared')
+                    status = 'passed' if code == 0 and output == COMPLETED else 'failed'
+                except subprocess.TimeoutExpired:
+                    status = 'timeout'
+                finally:
+                    remove_container(name)
+            passed = status == 'passed'
             results.append({'id':task['id'], 'status':status, 'points':task['points'] if passed else 0})
     return results
+
+
+def build_image(trusted, hw, image):
+    with tempfile.TemporaryDirectory() as directory:
+        context = Path(directory) / 'grading'
+        shutil.copytree(trusted / 'Other/grading', context)
+        (context / 'requirements.txt').write_text('\n'.join(hw.get('dependencies', [])) + '\n')
+        subprocess.run(['docker', 'build', '-q', '-t', image, str(context)], check=True)
 
 
 def main():
@@ -120,11 +198,7 @@ def main():
     if number > limit:
         result['status']='limit'
     else:
-        with tempfile.TemporaryDirectory() as directory:
-            context=Path(directory)/'grading'
-            shutil.copytree(args.trusted/'Other/grading',context)
-            (context/'requirements.txt').write_text('\n'.join(hw.get('dependencies',[]))+'\n')
-            subprocess.run(['docker','build','-q','-t','hse-grading',str(context)],check=True)
+        build_image(args.trusted, hw, 'hse-grading')
         result['tasks']=execute(hw,args.source,args.trusted,'hse-grading')
         result['score']=round(min(10,sum(t['points'] for t in result['tasks'])),2)
         result['status']='late' if late else 'graded'

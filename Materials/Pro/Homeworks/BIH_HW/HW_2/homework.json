@@ -4,6 +4,7 @@
   "title": "Big HW P2. Утиный марафон",
   "deadline": "2026-12-14T23:59:00+03:00",
   "attempts": 4,
+  "isolated_answers": true,
   "submission": "HW_2.ipynb",
   "dependencies": [
     "numpy==2.5.5",
