@@ -87,6 +87,8 @@ def report(hw):
         print(f"Итог: {fmt(total)} / 10")
     else:
         print(f"Итог: {fmt(required)} / {fmt(required_max)}")
+    if hw.get('soft_deadline'):
+        print("Это баллы за решение. Штраф за срок будет учтён при сдаче в GitHub.")
     print()
 
 

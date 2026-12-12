@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="418" viewBox="0 0 640 418" role="img" aria-labelledby="title description">
+  <title id="title">Обход в ширину и MRO для класса Extended</title>
+  <desc id="description">Extended наследуется от D и Side. У D базы B и C. У B, C и Side база A, у A база object. По уровням: Extended, D, Side, B, C, A, object. По C3: Extended, D, B, C, Side, A, object.</desc>
+  <rect x="1" y="1" width="638" height="416" rx="12" fill="#f8f9fc" stroke="#d7dee6"/>
+  <path d="M 278.1 45.0 L 229.9 78.0 M 234.5 70.6 L 229.9 78.0 L 238.5 76.4" fill="none" stroke="#526778" stroke-width="1.7"/>
+  <path d="M 336.9 45.0 L 418.1 78.0 M 409.4 78.2 L 418.1 78.0 L 412.0 71.7" fill="none" stroke="#526778" stroke-width="1.7"/>
+  <path d="M 187.9 108.0 L 145.1 140.0 M 149.4 132.4 L 145.1 140.0 L 153.6 138.0" fill="none" stroke="#526778" stroke-width="1.7"/>
+  <path d="M 226.9 108.0 L 267.1 140.0 M 258.7 137.8 L 267.1 140.0 L 263.0 132.3" fill="none" stroke="#526778" stroke-width="1.7"/>
+  <path d="M 165.4 170.0 L 259.6 205.0 M 250.9 205.5 L 259.6 205.0 L 253.3 198.9" fill="none" stroke="#526778" stroke-width="1.7"/>
+  <path d="M 289.2 170.0 L 296.8 205.0 M 291.7 197.9 L 296.8 205.0 L 298.5 196.4" fill="none" stroke="#526778" stroke-width="1.7"/>
+  <path d="M 436.7 108.0 L 318.3 205.0 M 322.3 197.2 L 318.3 205.0 L 326.7 202.6" fill="none" stroke="#526778" stroke-width="1.7"/>
+  <path d="M 300.0 235.0 L 300.0 266.0 M 296.5 258.0 L 300.0 266.0 L 303.5 258.0" fill="none" stroke="#526778" stroke-width="1.7"/>
+  <rect x="252.0" y="15.0" width="96" height="30" rx="6" fill="white" stroke="#a8becd"/><text x="300" y="35.3" text-anchor="middle" fill="#24394b" font-size="16" font-family="Menlo, Consolas, monospace">Extended</text>
+  <rect x="160.0" y="78.0" width="96" height="30" rx="6" fill="white" stroke="#a8becd"/><text x="208" y="98.3" text-anchor="middle" fill="#24394b" font-size="16" font-family="Menlo, Consolas, monospace">D</text>
+  <rect x="407.0" y="78.0" width="96" height="30" rx="6" fill="#fff0d6" stroke="#ccaa75"/><text x="455" y="98.3" text-anchor="middle" fill="#24394b" font-size="16" font-family="Menlo, Consolas, monospace">Side</text>
+  <rect x="77.0" y="140.0" width="96" height="30" rx="6" fill="#e5effe" stroke="#8bacd0"/><text x="125" y="160.3" text-anchor="middle" fill="#24394b" font-size="16" font-family="Menlo, Consolas, monospace">B</text>
+  <rect x="238.0" y="140.0" width="96" height="30" rx="6" fill="white" stroke="#a8becd"/><text x="286" y="160.3" text-anchor="middle" fill="#24394b" font-size="16" font-family="Menlo, Consolas, monospace">C</text>
+  <rect x="252.0" y="205.0" width="96" height="30" rx="6" fill="white" stroke="#a8becd"/><text x="300" y="225.3" text-anchor="middle" fill="#24394b" font-size="16" font-family="Menlo, Consolas, monospace">A</text>
+  <rect x="252.0" y="266.0" width="96" height="30" rx="6" fill="white" stroke="#a8becd"/><text x="300" y="286.3" text-anchor="middle" fill="#24394b" font-size="16" font-family="Menlo, Consolas, monospace">object</text>
+  <path d="M16 311 H624" stroke="#d6dee7"/>
+  <text x="18" y="345" font-size="16" fill="#24394b" font-family="Arial, sans-serif">По уровням</text>
+  <rect x="118.5" y="326.0" width="87" height="28" rx="6" fill="white" stroke="#a8becd"/><text x="162" y="344.7" text-anchor="middle" fill="#24394b" font-size="14" font-family="Menlo, Consolas, monospace">Extended</text>
+  <rect x="208.0" y="326.0" width="54" height="28" rx="6" fill="white" stroke="#a8becd"/><text x="235" y="344.7" text-anchor="middle" fill="#24394b" font-size="14" font-family="Menlo, Consolas, monospace">D</text>
+  <rect x="271.0" y="326.0" width="60" height="28" rx="6" fill="#fff0d6" stroke="#ccaa75"/><text x="301" y="344.7" text-anchor="middle" fill="#24394b" font-size="14" font-family="Menlo, Consolas, monospace">Side</text>
+  <rect x="337.0" y="326.0" width="60" height="28" rx="6" fill="#e5effe" stroke="#8bacd0"/><text x="367" y="344.7" text-anchor="middle" fill="#24394b" font-size="14" font-family="Menlo, Consolas, monospace">B</text>
+  <rect x="403.0" y="326.0" width="60" height="28" rx="6" fill="white" stroke="#a8becd"/><text x="433" y="344.7" text-anchor="middle" fill="#24394b" font-size="14" font-family="Menlo, Consolas, monospace">C</text>
+  <rect x="472.0" y="326.0" width="54" height="28" rx="6" fill="white" stroke="#a8becd"/><text x="499" y="344.7" text-anchor="middle" fill="#24394b" font-size="14" font-family="Menlo, Consolas, monospace">A</text>
+  <rect x="539.0" y="326.0" width="80" height="28" rx="6" fill="white" stroke="#a8becd"/><text x="579" y="344.7" text-anchor="middle" fill="#24394b" font-size="14" font-family="Menlo, Consolas, monospace">object</text>
+  <text x="18" y="389" font-size="16" fill="#24394b" font-family="Arial, sans-serif">MRO (C3)</text>
+  <rect x="118.5" y="370.0" width="87" height="28" rx="6" fill="white" stroke="#a8becd"/><text x="162" y="388.7" text-anchor="middle" fill="#24394b" font-size="14" font-family="Menlo, Consolas, monospace">Extended</text>
+  <rect x="208.0" y="370.0" width="54" height="28" rx="6" fill="white" stroke="#a8becd"/><text x="235" y="388.7" text-anchor="middle" fill="#24394b" font-size="14" font-family="Menlo, Consolas, monospace">D</text>
+  <rect x="271.0" y="370.0" width="60" height="28" rx="6" fill="#e5effe" stroke="#8bacd0"/><text x="301" y="388.7" text-anchor="middle" fill="#24394b" font-size="14" font-family="Menlo, Consolas, monospace">B</text>
+  <rect x="337.0" y="370.0" width="60" height="28" rx="6" fill="white" stroke="#a8becd"/><text x="367" y="388.7" text-anchor="middle" fill="#24394b" font-size="14" font-family="Menlo, Consolas, monospace">C</text>
+  <rect x="403.0" y="370.0" width="60" height="28" rx="6" fill="#fff0d6" stroke="#ccaa75"/><text x="433" y="388.7" text-anchor="middle" fill="#24394b" font-size="14" font-family="Menlo, Consolas, monospace">Side</text>
+  <rect x="472.0" y="370.0" width="54" height="28" rx="6" fill="white" stroke="#a8becd"/><text x="499" y="388.7" text-anchor="middle" fill="#24394b" font-size="14" font-family="Menlo, Consolas, monospace">A</text>
+  <rect x="539.0" y="370.0" width="80" height="28" rx="6" fill="white" stroke="#a8becd"/><text x="579" y="388.7" text-anchor="middle" fill="#24394b" font-size="14" font-family="Menlo, Consolas, monospace">object</text>
+</svg>

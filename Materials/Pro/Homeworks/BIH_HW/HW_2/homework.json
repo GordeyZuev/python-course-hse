@@ -13,7 +13,7 @@
   "tasks": [
     {
       "id": "01",
-      "label": "№1. Открыть таблицу",
+      "label": "№1. Первая GPS-запись",
       "points": 0.1,
       "bonus": false,
       "function": "first_position",
@@ -21,7 +21,7 @@
     },
     {
       "id": "02a",
-      "label": "№2. Какого вида уток больше всего? (species_counts)",
+      "label": "№2. Записи и птицы (species_counts)",
       "points": 0.1,
       "bonus": false,
       "function": "species_counts",
@@ -29,7 +29,7 @@
     },
     {
       "id": "02b",
-      "label": "№2. Какого вида уток больше всего? (bird_counts)",
+      "label": "№2. Записи и птицы (bird_counts)",
       "points": 0.2,
       "bonus": false,
       "function": "bird_counts",
@@ -37,7 +37,7 @@
     },
     {
       "id": "03",
-      "label": "№3. Найти приборы, которые встречаются у разных птиц",
+      "label": "№3. Один прибор у разных птиц",
       "points": 0.3,
       "bonus": false,
       "function": "shared_devices",
@@ -45,7 +45,7 @@
     },
     {
       "id": "04a",
-      "label": "№4. Прочитать обозначение птицы (parse_band)",
+      "label": "№4. Обозначение птицы (parse_band)",
       "points": 0.3,
       "bonus": false,
       "function": "parse_band",
@@ -53,7 +53,7 @@
     },
     {
       "id": "04b",
-      "label": "№4. Прочитать обозначение птицы (species_codes)",
+      "label": "№4. Обозначение птицы (species_codes)",
       "points": 0.2,
       "bonus": false,
       "function": "species_codes",
@@ -61,7 +61,7 @@
     },
     {
       "id": "05",
-      "label": "№5. Найти записи с двумя датами",
+      "label": "№5. Две даты одной записи",
       "points": 0.3,
       "bonus": false,
       "function": "evening_index",
@@ -69,7 +69,7 @@
     },
     {
       "id": "06",
-      "label": "№6. Собрать часы",
+      "label": "№6. Время до секунды",
       "points": 0.4,
       "bonus": false,
       "function": "add_clock",
@@ -77,7 +77,7 @@
     },
     {
       "id": "07",
-      "label": "№7. Всегда ли в Арканзасе на шесть часов меньше, чем по UTC?",
+      "label": "№7. Который час в Арканзасе?",
       "points": 0.4,
       "bonus": false,
       "function": "clock_mismatches",
@@ -85,7 +85,7 @@
     },
     {
       "id": "08",
-      "label": "№8. Измерить паузы в записи",
+      "label": "№8. Паузы между замерами",
       "points": 0.5,
       "bonus": false,
       "function": "intervals",
@@ -93,7 +93,7 @@
     },
     {
       "id": "09",
-      "label": "№9. Посчитать шаги",
+      "label": "№9. Длина шага",
       "points": 0.3,
       "bonus": false,
       "function": "add_steps",
@@ -101,7 +101,7 @@
     },
     {
       "id": "10",
-      "label": "№10. Отобрать полные сутки",
+      "label": "№10. Полные сутки",
       "points": 0.6,
       "bonus": false,
       "function": "coverage",
@@ -109,7 +109,7 @@
     },
     {
       "id": "11",
-      "label": "№11. Собрать суточный протокол",
+      "label": "№11. Путь и удаление",
       "points": 0.7,
       "bonus": false,
       "function": "race_table",
@@ -117,7 +117,7 @@
     },
     {
       "id": "12",
-      "label": "№12. В какие часы шаги длиннее?",
+      "label": "№12. Длина шага по часам",
       "points": 0.4,
       "bonus": false,
       "function": "hourly_steps",
@@ -125,7 +125,7 @@
     },
     {
       "id": "13a",
-      "label": "№13. Прочитать сводку облачности (sky_pattern)",
+      "label": "№13. Слои облаков и потолок (sky_pattern)",
       "points": 0.2,
       "bonus": false,
       "function": "sky_pattern",
@@ -133,7 +133,7 @@
     },
     {
       "id": "13b",
-      "label": "№13. Прочитать сводку облачности (count_layers)",
+      "label": "№13. Слои облаков и потолок (count_layers)",
       "points": 0.2,
       "bonus": false,
       "function": "count_layers",
@@ -141,7 +141,7 @@
     },
     {
       "id": "13c",
-      "label": "№13. Прочитать сводку облачности (ceiling_heights)",
+      "label": "№13. Слои облаков и потолок (ceiling_heights)",
       "points": 0.4,
       "bonus": false,
       "function": "ceiling_heights",
@@ -149,7 +149,7 @@
     },
     {
       "id": "14a",
-      "label": "№14. Присоединить погоду (join_sizes)",
+      "label": "№14. Погода в точке замера (join_sizes)",
       "points": 0.1,
       "bonus": false,
       "function": "join_sizes",
@@ -157,7 +157,7 @@
     },
     {
       "id": "14b",
-      "label": "№14. Присоединить погоду (attach_weather)",
+      "label": "№14. Погода в точке замера (attach_weather)",
       "points": 0.3,
       "bonus": false,
       "function": "attach_weather",
@@ -165,7 +165,7 @@
     },
     {
       "id": "15",
-      "label": "№15. Сколько сообщений о снеге?",
+      "label": "№15. Сводки о снеге",
       "points": 0.3,
       "bonus": false,
       "function": "snow_counts",
@@ -173,7 +173,7 @@
     },
     {
       "id": "16a",
-      "label": "№16. Связаны ли шаги с облачностью? (ceiling_table)",
+      "label": "№16. Облачность и длина шага (ceiling_table)",
       "points": 0.4,
       "bonus": false,
       "function": "ceiling_table",
@@ -181,7 +181,7 @@
     },
     {
       "id": "16b",
-      "label": "№16: Вывод об облачности",
+      "label": "№16. Облачность и длина шага (вывод об облачности)",
       "points": 0.2,
       "bonus": false,
       "function": null,
@@ -189,7 +189,7 @@
     },
     {
       "id": "17a",
-      "label": "№17. В скольких днях судьи выбрали разных победителей? (compare_days)",
+      "label": "№17. Когда судьи расходятся? (compare_days)",
       "points": 0.6,
       "bonus": false,
       "function": "compare_days",
@@ -197,7 +197,7 @@
     },
     {
       "id": "17b",
-      "label": "№17. В скольких днях судьи выбрали разных победителей? (stricter)",
+      "label": "№17. Когда судьи расходятся? (stricter)",
       "points": 0.1,
       "bonus": false,
       "function": "stricter",
@@ -205,7 +205,7 @@
     },
     {
       "id": "18a",
-      "label": "№18. Кто выиграл по пути и занял самое низкое место по удалению? (unfair_days)",
+      "label": "№18. Место чемпиона по удалению (unfair_days)",
       "points": 0.3,
       "bonus": false,
       "function": "unfair_days",
@@ -213,7 +213,7 @@
     },
     {
       "id": "18b",
-      "label": "№18b: Разбор и объяснение",
+      "label": "№18. Место чемпиона по удалению (таблица и разбор выбранного дня)",
       "points": 0.6,
       "bonus": false,
       "function": null,
@@ -221,7 +221,7 @@
     },
     {
       "id": "19",
-      "label": "№19. Проредить все треки",
+      "label": "№19. Прореживание трека",
       "points": 0.5,
       "bonus": false,
       "function": "thin_tracks",
@@ -229,7 +229,7 @@
     },
     {
       "id": "20a",
-      "label": "№20. Разыграть кубок при редких замерах (cup_at_step)",
+      "label": "№20. Кубок при редких замерах (cup_at_step)",
       "points": 0.6,
       "bonus": false,
       "function": "cup_at_step",
@@ -237,7 +237,7 @@
     },
     {
       "id": "20b",
-      "label": "№20b: Разбор и объяснение",
+      "label": "№20. Кубок при редких замерах (вывод по эксперименту)",
       "points": 0.4,
       "bonus": false,
       "function": null,
@@ -245,7 +245,7 @@
     },
     {
       "id": "bonus",
-      "label": "№bonus: Отзыв",
+      "label": "Отзыв о ДЗ",
       "points": 0.1,
       "bonus": true,
       "function": null,

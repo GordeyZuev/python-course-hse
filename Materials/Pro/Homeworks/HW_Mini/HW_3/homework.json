@@ -1,0 +1,124 @@
+{
+  "id": "pro-hw3",
+  "enabled": true,
+  "title": "HW 3. Классы",
+  "deadline": "2026-12-21T12:00:00+03:00",
+  "soft_deadline": "2026-12-18T23:59:00+03:00",
+  "late_penalty_per_day": 0.5,
+  "attempts": 4,
+  "tasks": [
+    {
+      "id": "01_free_places",
+      "label": "№1. Свободные места",
+      "points": 0.3,
+      "bonus": false,
+      "solution": "free_places.py"
+    },
+    {
+      "id": "02_notify_all",
+      "label": "№2. Одна рассылка",
+      "points": 0.3,
+      "bonus": false,
+      "solution": "notify_all.py"
+    },
+    {
+      "id": "03_ticket_numbers",
+      "label": "№3. Номера билетов",
+      "points": 0.5,
+      "bonus": false,
+      "solution": "ticket_numbers.py"
+    },
+    {
+      "id": "04_mixer_channel",
+      "label": "№4. Почему микрофон всё ещё в эфире?",
+      "points": 0.6,
+      "bonus": true,
+      "solution": "mixer_channel.py"
+    },
+    {
+      "id": "05_parcel_weight",
+      "label": "№5. Посылка с двух весов",
+      "points": 0.5,
+      "bonus": false,
+      "solution": "parcel_weight.py"
+    },
+    {
+      "id": "06_volume_level",
+      "label": "№6. Громкость без сюрпризов",
+      "points": 0.7,
+      "bonus": false,
+      "solution": "volume_level.py"
+    },
+    {
+      "id": "07_limited_pass",
+      "label": "№7. Абонемент",
+      "points": 0.8,
+      "bonus": false,
+      "solution": "limited_pass.py"
+    },
+    {
+      "id": "08_money_sum",
+      "label": "№8. Деньги в одной валюте",
+      "points": 0.9,
+      "bonus": false,
+      "solution": "money_sum.py"
+    },
+    {
+      "id": "09_temp_volume",
+      "label": "№9. Временная громкость",
+      "points": 1.0,
+      "bonus": false,
+      "solution": "temp_volume.py"
+    },
+    {
+      "id": "10_unique_tickets",
+      "label": "№10. Один билет дважды",
+      "points": 1.2,
+      "bonus": false,
+      "solution": "unique_tickets.py"
+    },
+    {
+      "id": "11_playlist",
+      "label": "№11. Подборка для эфира",
+      "points": 0.6,
+      "bonus": false,
+      "solution": "playlist.py"
+    },
+    {
+      "id": "12_sparse_list",
+      "label": "№12. Разреженный список",
+      "points": 1.1,
+      "bonus": false,
+      "solution": "sparse_list.py"
+    },
+    {
+      "id": "13_record_export",
+      "label": "№13. Без копирования",
+      "points": 1.0,
+      "bonus": false,
+      "solution": "record_export.py"
+    },
+    {
+      "id": "14_drink_machine",
+      "label": "№14. Автомат с напитками",
+      "points": 1.1,
+      "bonus": false,
+      "solution": "drink_machine.py"
+    },
+    {
+      "id": "15_shared_cart",
+      "label": "№15. Корзина в двух вкладках",
+      "points": 0.8,
+      "bonus": true,
+      "solution": "shared_cart.py"
+    },
+    {
+      "id": "16_undo_batch",
+      "label": "№16. Эксперимент с откатом",
+      "points": 1.2,
+      "bonus": true,
+      "solution": "undo_batch.py"
+    }
+  ],
+  "dependencies": []
+}

@@ -1,0 +1,23 @@
+{
+  "flights.csv": {
+    "url": "https://vincentarelbundock.github.io/Rdatasets/csv/nycflights13/flights.csv",
+    "downloaded_on": "2026-12-10",
+    "sha256_uncompressed": "b791a2590c9167aa0bd3cb45af3f64101180878cf088c183eae4011e3a654f42",
+    "bytes": 33206996,
+    "local": "data/flights.csv.gz"
+  },
+  "airports.csv": {
+    "url": "https://vincentarelbundock.github.io/Rdatasets/csv/nycflights13/airports.csv",
+    "downloaded_on": "2026-12-10",
+    "sha256_uncompressed": "f1c5dba736fa36ecffa93cd0556b9b920a4b1a5e27bbc3ed417f05fa42edf3d6",
+    "bytes": 110488,
+    "local": "data/airports.csv.gz"
+  },
+  "airlines.csv": {
+    "url": "https://vincentarelbundock.github.io/Rdatasets/csv/nycflights13/airlines.csv",
+    "downloaded_on": "2026-12-10",
+    "sha256_uncompressed": "5c9f0c947dca4a2b7e009c9dc86b96fc637e45bf39a034bffb413e84b98b08f6",
+    "bytes": 434,
+    "local": "data/airlines.csv.gz"
+  }
+}

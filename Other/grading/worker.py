@@ -1,6 +1,5 @@
 """Trusted host-side runner. Student code executes only inside disposable containers."""
 import argparse
-import datetime as dt
 import json
 import os
 from pathlib import Path
@@ -13,6 +12,7 @@ import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from manifest import load_assignments
+from deadline_policy import assess_submission
 
 
 COMPLETED = b'course-tests-completed\n'
@@ -195,22 +195,23 @@ def main():
     result={'schema':1,'homework':args.hw,'sha':os.environ['GITHUB_SHA'],
             'run_id':int(os.environ['GITHUB_RUN_ID']), 'run_number':number,
             'created_at':created,'grader_sha':os.environ['GRADER_SHA'],'tasks':[]}
-    late=dt.datetime.fromisoformat(created.replace('Z','+00:00')) > dt.datetime.fromisoformat(deadline)
+    late=assess_submission(hw, created, 0, deadline)['status']=='late'
     if number > limit:
         result['status']='limit'
     else:
         build_image(args.trusted, hw, 'hse-grading')
         result['tasks']=execute(hw,args.source,args.trusted,'hse-grading')
         result['score']=round(min(10,sum(t['points'] for t in result['tasks'])),2)
-        result['status']='late' if late else 'graded'
-        result['credited_score']=0 if late else result['score']
+        result.update(assess_submission(hw, created, result['score'], deadline))
     args.output.mkdir(parents=True,exist_ok=True)
     (args.output/'result.json').write_text(json.dumps(result,ensure_ascii=False,indent=2)+'\n')
     labels={'graded':'Проверено','late':'Сдано после дедлайна. Итог за эту сдачу – 0 / 10.','limit':'Лимит попыток исчерпан'}
-    auto_max=round(sum(t['points'] for t in hw['tasks'] if t.get('mode','auto')=='auto'),2)
+    auto_max=round(sum(t['points'] for t in hw['tasks'] if t.get('mode','auto')=='auto'),2) if hw.get('submission') else 10
     lines=[f'## {hw["title"]}',labels[result['status']]]
     if result['status'] in ('graded','late'):
         if not late:lines.append(f'Попытка {number} / {limit}')
+        if not late and result['late_days']:
+            lines.append(f'Просрочка: {result["late_days"]} начатых суток. Штраф: −{result["late_penalty"]:g} балла.')
         lines += [f'Результат тестов: **{result["score"]} / {auto_max}**',f'Зачётный автоматический балл этой сдачи: **{result["credited_score"]} / {auto_max}**','', '| Задача | Балл | Статус |','|---|---:|---|']
         lines += [f'| {t["id"]} | {t["points"] if t["status"]!="manual" else "–"} | {t["status"] if t["status"]!="manual" else "Проверит ассистент"} |' for t in result['tasks']]
     lines += ['', 'Результаты доступны здесь. Ведомость обновляется раз в день.']

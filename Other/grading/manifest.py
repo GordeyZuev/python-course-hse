@@ -24,7 +24,7 @@ def load_assignments(root):
             raise ValueError(f'{config}: enabled must be true or false')
         if not value['enabled']:
             continue
-        unknown = value.keys() - {'id', 'enabled', 'title', 'deadline', 'attempts', 'tasks', 'dependencies', 'submission', 'isolated_answers'}
+        unknown = value.keys() - {'id', 'enabled', 'title', 'deadline', 'soft_deadline', 'late_penalty_per_day', 'attempts', 'tasks', 'dependencies', 'submission', 'isolated_answers'}
         if unknown:
             raise ValueError(f'{config}: unknown settings: {sorted(unknown)}')
         key = value.get('id')
@@ -38,6 +38,18 @@ def load_assignments(root):
             raise ValueError(f'{key}: deadline must be an ISO date and time with a timezone') from error
         if deadline.tzinfo is None:
             raise ValueError(f'{key}: deadline needs a timezone')
+        if 'soft_deadline' in value or 'late_penalty_per_day' in value:
+            try:
+                soft = dt.datetime.fromisoformat(value['soft_deadline'].replace('Z', '+00:00'))
+            except (KeyError, TypeError, AttributeError, ValueError) as error:
+                raise ValueError(f'{key}: soft_deadline needs an ISO date with a timezone') from error
+            if soft.tzinfo is None or soft >= deadline:
+                raise ValueError(f'{key}: soft_deadline needs a timezone and must precede deadline')
+            rate = value.get('late_penalty_per_day')
+            if type(rate) not in (int, float) or not math.isfinite(rate) or not 0 < rate <= 10:
+                raise ValueError(f'{key}: late_penalty_per_day must be positive and at most 10')
+            if value.get('submission'):
+                raise ValueError(f'{key}: soft deadlines currently apply to mini homework only')
         if type(value.get('attempts')) is not int or value['attempts'] < 1:
             raise ValueError(f'{key}: attempts must be a positive integer')
         tasks = value.get('tasks')
