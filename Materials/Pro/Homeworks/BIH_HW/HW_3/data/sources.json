@@ -19,5 +19,12 @@
     "sha256_uncompressed": "5c9f0c947dca4a2b7e009c9dc86b96fc637e45bf39a034bffb413e84b98b08f6",
     "bytes": 434,
     "local": "data/airlines.csv.gz"
+  },
+  "weather.csv": {
+    "url": "https://vincentarelbundock.github.io/Rdatasets/csv/nycflights13/weather.csv",
+    "downloaded_on": "2026-12-10",
+    "sha256_uncompressed": "e69580cc3c18070692b6bf2f52e890803a313507c23283b15f06dbbae86451cf",
+    "bytes": 2391865,
+    "local": "data/weather.csv.gz"
   }
 }
